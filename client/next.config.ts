@@ -8,9 +8,6 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    // Thumbnails for embedded YouTube videos (VideoEmbed). Proxied through /_next/image, so the
-    // reader's browser does not contact YouTube before they press play.
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },
   // Unpublished 2026-11-11 (ADR-12): placeholder pages with nothing to act on. Redirected here, not with
   // redirect() in a page.tsx: the root loading.tsx makes a page-level redirect stream a 200 with an empty
