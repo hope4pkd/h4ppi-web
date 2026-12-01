@@ -12,9 +12,7 @@ import {
   TextLink,
   type Faq,
 } from "@/components/common/PublicPage";
-import { VideoEmbed } from "@/components/common/VideoEmbed";
 import { Layout } from "@/components/layout/Layout";
-import { supportVideo } from "@/content/media";
 import { contact } from "@/content/organisation";
 import { Box, Container, Grid, Heading, HStack, Text, VStack } from "@chakra-ui/react";
 import { TriangleAlert } from "lucide-react";
@@ -127,16 +125,6 @@ export default function SupportPage() {
             <FeatureCard key={kind.title} title={kind.title} description={kind.description} />
           ))}
         </FeatureGrid>
-      </ContentSection>
-
-      <ContentSection divider>
-        <Grid templateColumns={{ base: "1fr", lg: "minmax(0, 5fr) minmax(0, 7fr)" }} gap={{ base: 8, lg: 16 }} alignItems="center">
-          <SectionHeading
-            title="Watch how to ask us for support"
-            description={`A ${supportVideo.length} video for patients and families on how to ask Hope4PKD for help.`}
-          />
-          <VideoEmbed youtubeId={supportVideo.youtubeId} title={supportVideo.title} />
-        </Grid>
       </ContentSection>
 
       <ContentSection size="spacious">
