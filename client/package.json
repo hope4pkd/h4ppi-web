@@ -16,6 +16,7 @@
     "brace-expansion@2.0.2": "2.1.2"
   },
   "scripts": {
+    "id-code": "node scripts/id-code.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

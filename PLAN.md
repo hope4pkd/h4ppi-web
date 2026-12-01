@@ -50,6 +50,10 @@ Legend: **Done** = built and passing `npm run check` · **In Progress** = built 
   `content/team.ts` (name, role, photo). Still owed by the owner: biographies, a photograph for the one
   member shown as a monogram, and advisors — the `advisors` list is empty, so that block is an EmptyState.
   `/about/leadership` links to the team and lists the governance documents still pending.
+- [Done] **ID card verification (2026-12-01).** `/verify/[code]` is where the QR code on a Hope4PKD ID card
+  lands; the code is random, not the printed ID number. Cards are data in `content/id-cards.ts`; one exists (H4P-0001, the founder). Issuing or withdrawing
+  a card is an edit to that list and a deploy. Not in the nav or sitemap, and noindex. Still owed by the
+  owner if wanted: an issue or expiry date, and cards for people not named on `/about`.
 - [Done] Legal/policy suite driven by `content/policies.ts` (privacy, terms, refunds, safeguarding,
   whistleblowing, complaints, cookies, data-retention, medical disclaimer, conflict-of-interest, surplus policy).
 - [Done] **Cookie banner and present-tense privacy and cookies notices (2026-11-13).** `CookieBanner` (root
