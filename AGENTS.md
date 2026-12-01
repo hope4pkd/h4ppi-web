@@ -80,6 +80,11 @@ npm run test:e2e     # Playwright
   `Portrait`. Every name, role, photograph and biography is supplied by the owner — never infer one. A
   missing photo renders a monogram, a missing bio renders nothing, and an empty `advisors` list renders an
   `EmptyState`.
+- **ID cards** are data in `client/src/content/id-cards.ts`, rendered by `/verify/[code]` (the address a
+  card's QR code opens). The address carries the card's random `code`, never its printed ID number —
+  make one with `npm run id-code`. Every card is supplied by the owner — never add one. ID and code are
+  permanent once printed: never reuse or change them, and withdraw a card by setting its status, not by
+  deleting it.
 - **Clinical copy** is data in `client/src/content/pkd.ts`, rendered by the `/pkd` routes. Every page built
   from it ends with `SourceNote` — the external source is named and linked, and the page states that
   Hope4PKD has not medically reviewed it. Do not add clinical claims without a named source.

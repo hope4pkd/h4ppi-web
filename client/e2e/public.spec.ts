@@ -271,3 +271,33 @@ test("legacy and alias routes still land somewhere real", async ({ page }) => {
   await expect(page).toHaveURL(/\/awareness$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Most people meet PKD for the first time");
 });
+
+// The QR code on an ID card opens /verify/<code>, a random code. Cards are data (content/id-cards.ts): an issued card
+// names its holder, and any other code is told plainly that it is not one of ours.
+test("/verify confirms an issued ID card and rejects a code nobody issued", async ({ page }) => {
+  await page.goto("/verify/FPZ9498FMH");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("This ID is genuine.");
+  await expect(main.getByRole("heading", { level: 2, name: "Onyekachi Nwakaihe" })).toBeVisible();
+  await expect(main.getByText("Founder / Executive Director")).toBeVisible();
+  await expect(main.getByRole("img", { name: "Portrait of Onyekachi Nwakaihe" })).toBeVisible();
+  await expect(main.getByText("Active", { exact: true })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Email us" })).toHaveAttribute(
+    "href",
+    "mailto:info@hope4pkd.org?subject=ID%20check%20H4P-0001",
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+
+  // A scanner app that lower-cases the address still reaches the same card.
+  await page.goto("/verify/fpz9498fmh");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("This ID is genuine.");
+
+  // The printed ID number is not an address: the numbers run in sequence and could be counted through.
+  for (const path of ["/verify/H4P-0001", "/verify/AAAAAAAAAA"]) {
+    await page.goto(path);
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("This ID is not recognised.");
+    await expect(main.getByText("does not belong to any ID card Hope4PKD has issued")).toBeVisible();
+  }
+  await expect(main.getByText("Onyekachi Nwakaihe")).toHaveCount(0);
+  await expect(main.getByRole("link", { name: "Email us" })).toHaveAttribute("href", "mailto:info@hope4pkd.org?subject=ID%20check");
+});
